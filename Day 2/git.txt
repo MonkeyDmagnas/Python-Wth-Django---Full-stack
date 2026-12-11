@@ -1,0 +1,247 @@
+# Git and GitHub Tutorial
+
+## What is Git?
+
+Git is a distributed version control system used to track changes in files. It is
+commonly used for software projects and lets multiple people collaborate safely.
+
+## What is GitHub?
+
+GitHub is a cloud-based hosting service for Git repositories. It provides tools for
+collaboration, code review, issue tracking, project management, and automated workflows.
+
+## 1. Install and Configure Git
+
+Download Git from https://git-scm.com and install it. Then configure your identity:
+
+```bash
+git --version
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global core.editor "code --wait"
+git config --list
+```
+
+## 2. Create a Local Repository
+
+Create a project folder and initialize Git:
+
+```bash
+mkdir my-project
+cd my-project
+git init
+```
+
+Create a file named README.md, then check its status:
+
+```bash
+echo "# My Project" > README.md
+git status
+```
+
+## 3. Stage and Commit Changes
+
+A commit is a saved snapshot of your project:
+
+```bash
+git add README.md
+# Or stage all changed files:
+git add .
+
+git commit -m "Add README file"
+git log --oneline
+```
+
+## 4. Create a GitHub Repository
+
+1. Sign in to GitHub.
+2. Click the + menu and choose "New repository."
+3. Enter a repository name and an optional description.
+4. Choose public or private.
+5. Do not initialize it with a README if you already created one locally.
+6. Click "Create repository."
+
+## 5. Connect Local and Remote Repositories
+
+Use HTTPS:
+
+```bash
+git remote add origin https://github.com/YOUR-USERNAME/REPOSITORY-NAME.git
+git branch -M main
+git push -u origin main
+```
+
+Use SSH instead if you have configured an SSH key:
+
+```bash
+git remote add origin git@github.com:YOUR-USERNAME/REPOSITORY-NAME.git
+git branch -M main
+git push -u origin main
+```
+
+## 6. Clone a Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/REPOSITORY-NAME.git
+cd REPOSITORY-NAME
+```
+
+## 7. Check Status and View Changes
+
+```bash
+git status
+git diff
+git diff --staged
+```
+
+## 8. Work with Branches
+
+Branches let you develop features without changing the main code:
+
+```bash
+git branch
+git branch feature-login
+git switch feature-login
+
+# Create and switch to a branch in one command:
+git switch -c feature-signup
+
+# Switch back to main:
+git switch main
+
+# Merge a branch into main:
+git switch main
+git merge feature-login
+
+# Delete a merged branch:
+git branch -d feature-login
+```
+
+## 9. Push and Pull Changes
+
+```bash
+# Upload commits:
+git push
+
+# Download and merge remote changes:
+git pull
+
+# Download remote changes without merging:
+git fetch
+```
+
+## 10. Undo or Inspect Changes
+
+```bash
+# Remove a file from the staging area:
+git reset README.md
+
+# Discard unstaged changes to a file:
+git restore README.md
+
+# Move to an earlier commit:
+git switch --detach COMMIT-ID
+
+# Return to a branch:
+git switch main
+```
+
+## 11. Resolve Merge Conflicts
+
+When Git cannot merge two changes automatically:
+
+1. Run git status to find conflicted files.
+2. Open each file and look for conflict markers:
+
+```text
+<<<<<<< HEAD
+Your changes
+=======
+Incoming changes
+>>>>>>> branch-name
+```
+
+3. Edit the file to keep the correct content.
+4. Remove the conflict markers.
+5. Stage and commit the resolved files:
+
+```bash
+git add CONFLICTED-FILE
+git commit -m "Resolve merge conflict"
+```
+
+## 12. Basic GitHub Collaboration Workflow
+
+1. Fork or clone a repository.
+2. Create a feature branch.
+3. Make and commit changes.
+4. Push the branch to GitHub.
+5. Open a pull request (PR).
+6. Ask teammates to review the code.
+7. Address feedback and update the branch.
+8. Merge the pull request.
+9. Pull the latest main branch locally:
+
+```bash
+git switch main
+git pull
+```
+
+## 13. Useful GitHub Features
+
+- Issues: Track bugs and feature requests.
+- Pull requests: Review and merge code changes.
+- Actions: Run automated tests and deployments.
+- Projects: Organize and prioritize work.
+- Releases: Publish downloadable software versions.
+- README.md: Explain what a project does and how to use it.
+- .gitignore: Tell Git which files should not be tracked.
+
+## 14. Create a .gitignore File
+
+Example entries:
+
+```text
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Django
+staticfiles/
+media/
+
+# Editors
+.vscode/
+.idea/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+```
+
+## 15. Essential Commands Summary
+
+```text
+git init                 Initialize a repository
+git clone URL            Copy a remote repository
+git status               Show working tree status
+git add FILE             Stage a file
+git commit -m "MESSAGE"   Save staged changes
+git log --oneline        View commit history
+git branch               List branches
+git switch NAME          Switch branches
+git switch -c NAME       Create and switch branches
+git merge NAME           Merge a branch
+git fetch                Download remote information
+git pull                 Fetch and merge remote changes
+git push                 Upload local commits
+git remote -v            Show remote URLs
+```
+
+## Recommended Practice
+
+Create a small project, initialize Git, make frequent commits, create branches, push it
+to GitHub, open a pull request, and practice resolving a merge conflict. Frequent, small
+commits make project history easier to understand and revert when needed.
