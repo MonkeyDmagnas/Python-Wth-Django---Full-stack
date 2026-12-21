@@ -1,0 +1,108 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Blog</title>
+    <!-- <style>
+        :root {
+            --primary: #2563eb;
+            --ink: #1e293b;
+            --muted: #64748b;
+            --surface: #ffffff;
+            --background: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(135deg, #eef2ff, var(--background));
+        }
+
+        main {
+            width: min(850px, calc(100% - 32px));
+            margin: 48px auto;
+        }
+
+        h1 {
+            margin: 0 0 24px;
+            color: #0f172a;
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: -1px;
+        }
+
+        article {
+            margin-bottom: 20px;
+            padding: 24px;
+            background: var(--surface);
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        article:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+        }
+
+        article h2 {
+            margin: 0 0 12px;
+            color: var(--primary);
+        }
+
+        article p {
+            margin: 0;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        article hr {
+            display: none;
+        }
+
+        main > p {
+            padding: 32px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 24px auto;
+            }
+
+            article {
+                padding: 18px;
+            }
+        }
+    </style> -->
+</head>
+<body>
+    <main>
+        <h1>Manage Blog Posts</h1>
+            {% if posts %}
+            {% for post in posts%}
+                    <article>
+                        <h2>{{ post.title }}</h2>
+                        <p>{{ post.content }}</p>
+                        <h6>{{ post.category }}</h6>   
+                        <hr>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>No blog posts are available.</p>
+            {% endif %}
+    </main>
+</body>
+</html> -->
+

@@ -1,0 +1,6 @@
+.venv
+.venv-1
+./Day 7/venv
+*./___pycache__/**
+./Day 7/db.aqlite3
+.env

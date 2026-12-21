@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Blog Category</title>
+        <style>
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                background: #f3f6fb;
+                color: #172033;
+                font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            }
+            main {
+                width: min(100%, 520px);
+                padding: 32px;
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                background: #fff;
+                box-shadow: 0 12px 32px rgba(23, 32, 51, .08);
+            }
+            h1 { margin: 0 0 8px; font-size: 1.75rem; }
+            .intro { margin: 0 0 24px; color: #64748b; line-height: 1.5; }
+            form p { margin: 0 0 18px; }
+            form label { display: block; margin-bottom: 7px; font-weight: 600; }
+            input, select, textarea {
+                width: 100%;
+                padding: 11px 12px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font: inherit;
+            }
+            input:focus, select:focus, textarea:focus {
+                outline: 3px solid rgba(37, 99, 235, .18);
+                border-color: #2563eb;
+            }
+            .helptext { display: block; margin-top: 6px; color: #64748b; font-size: .875rem; }
+            .errorlist { color: #b42318; }
+            textarea { min-height: 120px; resize: vertical; }
+            button {
+                width: 100%;
+                padding: 12px 16px;
+                border: 0;
+                border-radius: 8px;
+                background: #2563eb;
+                color: #fff;
+                font: inherit;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            button:hover { background: #1d4ed8; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Add a blog category</h1>
+            <p class="intro">Create a category to help organize your blog posts.</p>
+            <form method="POST">
+            {% csrf_token %}
+                <p>
+                    <label for="id_title">Title</label>
+                    <input type="text" id="id_title" name="name" placeholder="Enter category title">
+                </p>
+                <p>
+                    <label for="id_description">Description</label>
+                    <textarea id="id_description" name="description" placeholder="Describe this category"></textarea>
+                </p>
+                <button type="submit">Create category</button>
+            </form>
+        </main>
+    </body>
+</html>
