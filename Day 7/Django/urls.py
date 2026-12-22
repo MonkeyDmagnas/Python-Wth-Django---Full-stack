@@ -16,10 +16,12 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from Django.views import index, create
+from Django.views import index, create, create_post, update_post
 
 urlpatterns = [
     path("posts/", index),
     path('manage/', admin.site.urls),
-    path('create/', create)
+    path('create/', create),
+    path('create_post/', create_post),
+    path('posts/update_post/<int:post_id>/', update_post, name='update_post'),
 ]

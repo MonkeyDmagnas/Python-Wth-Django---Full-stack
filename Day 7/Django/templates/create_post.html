@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Create Post</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: Arial, Helvetica, sans-serif;
+                background: #ffffff;
+                color: #111111;
+            }
+
+            .page-title {
+                height: 100px;
+                margin: 0;
+                padding: 22px 0 0 132px;
+                font-size: 34px;
+                font-weight: 400;
+                background: #f2f2f2;
+            }
+
+            form {
+                width: 700px;
+                margin: 18px auto 0;
+            }
+
+            form p {
+                margin: 0 0 24px;
+                text-align: left;
+            }
+
+            form label {
+                display: block;
+                margin-bottom: 14px;
+                font-size: 32px;
+                line-height: 1;
+            }
+
+            form input,
+            form select,
+            form textarea {
+                display: block;
+                width: 410px;
+                height: 60px;
+                margin: 0;
+                padding: 10px 16px;
+                border: 2px solid #808080;
+                border-radius: 7px;
+                background: #ffffff;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 30px;
+                text-align: center;
+                color: #111111;
+            }
+
+            form select {
+                width: 410px;
+                text-align: left;
+            }
+
+            form textarea {
+                width: 600px;
+                height: 185px;
+                margin-top: 0;
+                padding: 80px 20px 20px;
+                resize: vertical;
+                text-align: center;
+            }
+
+            button {
+                display: block;
+                margin: 18px 0 30px auto;
+                min-width: 108px;
+                height: 61px;
+                padding: 8px 12px;
+                border: 2px solid #808080;
+                border-radius: 7px;
+                background: #ffffff;
+                font-family: Arial, Helvetica, sans-serif;
+                font-size: 30px;
+                color: #111111;
+                cursor: pointer;
+            }
+
+            @media (max-width: 760px) {
+                .page-title {
+                    padding-left: 30px;
+                }
+
+                form {
+                    width: calc(100% - 40px);
+                }
+
+                form input,
+                form select,
+                form textarea {
+                    width: 100%;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <h1 class="page-title">Blog Post</h1>
+        {% if error_message %}
+            <p role="alert">{{ error_message }}</p>
+        {% endif %}
+        {% if not categories %}
+            <p>No categories yet. <a href="/create/">Create a category</a> before creating a post.</p>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <h2>Title</h2>
+            <input type="text" name="title" placeholder="Write your Blog Title here..." required>
+            <h2>Category</h2>
+            <select name="category" required>
+                <option value="">Select a category</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+            <h2>Content</h2>
+            <textarea name="content" placeholder="Write your content here..." required></textarea>
+            
+
+            <button type="submit">submit</button>
+        </form>
+    </body>
+</html>

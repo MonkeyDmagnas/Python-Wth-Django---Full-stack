@@ -1,7 +1,8 @@
 
 # Import Django's render shortcut. It combines a template and a context dictionary
 # and returns an HttpResponse that the browser can display.
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
 
 # Import HttpResponse for possible direct HTTP responses in this view file.
 # It is not currently used, but it is available for later examples.
@@ -48,6 +49,10 @@ def create(request):
             error_message = "Please fill in all fields."
             return render(request, 'create.html', context={'error_message': error_message})
 
+        elif name == '%' or description == '%':
+            error_message = "Symbols are not allowed in the fields."
+            return render(request, 'create.html', context={'error_message': error_message})
+
         # if name == '':
         #     error_message = " Title is Required"
         #     return render(request, 'create.html', context={'error_message': error_message})
@@ -80,4 +85,38 @@ def create(request):
 
 
     return render(request, 'create.html')
-    
+
+
+def create_post(request):
+    if request.method == 'POST':
+        # Read the values submitted in the form fields.
+        Post.objects.create(
+            title=request.POST.get('title'),
+            category_id=request.POST.get('category'),
+            content=request.POST.get('content')
+        )
+        messages.success(request, 'Post created successfully!')
+        # return redirect('index')
+
+    # For a GET request, retrieve all categories to populate the dropdown in the form.
+    categories = Category.objects.all()
+    return render(request, 'create_post.html', context={'categories': categories})
+
+
+def update_post(request, post_id):
+    # Retrieve the post to be updated based on the provided post_id.
+    post = Post.objects.get(id=post_id)
+
+    if request.method == 'POST':
+        # Update the post's title, category, and content with the submitted values.
+        post.title = request.POST.get('title')
+        post.category_id = request.POST.get('category')
+        post.content = request.POST.get('content')
+        post.save()  # Save the changes to the database.
+
+        messages.success(request, 'Post updated successfully!')
+        return redirect('index')  # Redirect to the index page after updating.
+
+    # For a GET request, retrieve all categories to populate the dropdown in the form.
+    categories = Category.objects.all()
+    return render(request, 'update_post.html', context={'post': post, 'categories': categories})
